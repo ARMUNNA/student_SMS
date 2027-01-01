@@ -1,0 +1,64 @@
+python
+def linear_search(arr, target):
+    for index, value in enumerate(arr):
+        if value == target:
+            return index
+    return -1
+
+# Example usage
+numbers = [24, 10, 45, 7, 19]
+target = 45
+result = linear_search(numbers, target)
+print(f"Linear Search: Found at index {result}" if result != -1 else "Not found")
+
+python
+def binary_search(arr, target):
+    low = 0
+    high = len(arr) - 1
+
+    while low <= high:
+        mid = (low + high) // 2
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1
+
+# Example usage (list must be sorted)
+sorted_numbers = [7, 10, 19, 24, 45]
+target = 24
+result = binary_search(sorted_numbers, target)
+print(f"Binary Search: Found at index {result}" if result != -1 else "Not found")
+
+
+python
+def fibonacci(n):
+    a, b = 0, 1
+    series = []
+    for _ in range(n):
+        series.append(a)
+        a, b = b, a + b
+    return series
+
+# Example usage
+terms = 8
+print(f"Fibonacci Series ({terms} terms):", fibonacci(terms))
+
+
+
+python
+def print_patterns(rows):
+    print("Right-Angled Triangle:")
+    for i in range(1, rows + 1):
+        print("* " * i)
+
+    print("\nCentered Pyramid:")
+    for i in range(1, rows + 1):
+        spaces = " " * (rows - i)
+        stars = "* " * i
+        print(spaces + stars)
+
+# Example usage
+print_patterns(5)
